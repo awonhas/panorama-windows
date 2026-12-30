@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panorama Windows for Apple Vision Pro</title>
+<meta name="description" content="See your own panorama photos through the real windows in your home, on Apple Vision Pro.">
+<link rel="canonical" href="https://awonhas.github.io/panorama-windows/">
+<meta property="og:title" content="Panorama Windows for Apple Vision Pro">
+<meta property="og:description" content="See your own panorama photos through the real windows in your home, on Apple Vision Pro.">
+<meta property="og:image" content="https://awonhas.github.io/panorama-windows/share.jpg">
+<meta property="og:url" content="https://awonhas.github.io/panorama-windows/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="bar">
+<a class="brand" href="./"><img src="icon.png" alt="" width="42" height="42">Panorama Windows</a>
+<nav aria-label="Main"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div>
+<div class="intro">
+<h1>See the places you’ve been through your own windows</h1>
+<div>
+<p>Panorama Windows puts your panorama photos behind the real windows in your home, on Apple Vision Pro.</p>
+<p class="soon" id="available">Available now on the App Store</p>
+<a class="get" id="store" hidden>Get it on the App Store</a>
+</div>
+</div>
+<div class="film">
+<video id="film" src="preview.mp4" poster="preview-poster.jpg" muted loop playsinline preload="metadata" aria-label="Looking around a living room. An alpine valley is visible through its corner windows and stays in place as the view turns."></video>
+<button id="toggle" type="button">Play video</button>
+</div>
+</header>
+<main id="main">
+<section class="band sky">
+<h2>Same room, different view</h2>
+<p>Pick any panorama from your photo library, and every window looks out on it.</p>
+<div class="views" role="group" aria-label="Choose a view">
+<button type="button" aria-pressed="true" data-src="lake.jpg" data-alt="Corner windows in a living room looking over a snowy meadow to a lake and mountains">Lake and mountains</button>
+<button type="button" aria-pressed="false" data-src="rome.jpg" data-alt="The same corner windows looking over the river and domes of Rome">Rome</button>
+<button type="button" aria-pressed="false" data-src="florence.jpg" data-alt="One wide window looking over the rooftops of Florence">Florence</button>
+</div>
+<div class="pane"><img id="view" src="lake.jpg" width="1920" height="1080" alt="Corner windows in a living room looking over a snowy meadow to a lake and mountains"></div>
+</section>
+<section class="band split">
+<h2>Set up once, then just look outside</h2>
+<ol class="steps">
+<li><div><h3>Choose a panorama</h3><p>Use one of your own photos, or start with the panorama included in the app.</p></div></li>
+<li><div><h3>Mark your windows</h3><p>Place a window over each real one, then adjust its edges until it fits.</p></div></li>
+<li><div><h3>Look outside</h3><p>Walk around and the view shifts behind the glass. Next time, your windows are where you left them.</p></div></li>
+</ol>
+</section>
+<section class="band sky">
+<h2>Good to know</h2>
+<dl class="facts">
+<div><dt>Works across several rooms</dt><dd>Neighbouring windows share one continuous view, and windows in other rooms stay hidden behind the walls.</dd></div>
+<div><dt>Frames to suit your home</dt><dd>Choose a frame style and pane layout, or show the view with no frame at all.</dd></div>
+<div><dt>Your photos stay with you</dt><dd>There is no account, no advertising and no tracking. Read the <a href="privacy.html">privacy policy</a>.</dd></div>
+<div><dt>Best with distant scenery</dt><dd>Lookouts, coastlines and skylines look most natural. Very close objects can look flat.</dd></div>
+<div><dt>One app at a time</dt><dd>visionOS hides other apps while your panorama windows are open. They return when you close them.</dd></div>
+<div><dt>What you need</dt><dd>Apple Vision Pro with visionOS 27 or later.</dd></div>
+</dl>
+</section>
+</main>
+<footer>
+<p>© 2026 Alex Wonhas. <a href="support.html">Support</a>, <a href="privacy.html">privacy policy</a>, <a href="mailto:modelwalkthrough@icloud.com?subject=Panorama%20Windows%20support">modelwalkthrough@icloud.com</a></p>
+<p>Apple Vision Pro and visionOS are trademarks of Apple Inc. Panorama Windows is an independent app and is not endorsed by Apple.</p>
+</footer>
+<script>
+// Paste the app's Apple ID between the quotes (numbers only, from App Store Connect > App Information).
+// The App Store button appears once it is filled in.
+var APP_ID = "";
+(function(){
+if(/^[0-9]+$/.test(APP_ID)){var g=document.getElementById('store');g.href='https://apps.apple.com/app/id'+APP_ID;g.hidden=false;document.getElementById('available').hidden=true}
+var v=document.getElementById('film'),b=document.getElementById('toggle');
+function label(){b.textContent=v.paused?'Play video':'Pause video'}
+v.addEventListener('play',label);v.addEventListener('pause',label);
+b.addEventListener('click',function(){v.paused?v.play():v.pause()});
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var p=v.play();if(p)p.catch(function(){})}
+var i=document.getElementById('view'),all=document.querySelectorAll('.views button');
+all.forEach(function(x){x.addEventListener('click',function(){all.forEach(function(y){y.setAttribute('aria-pressed',y===x)});i.src=x.dataset.src;i.alt=x.dataset.alt})});
+})();
+</script>
+</body>
+</html>
